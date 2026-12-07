@@ -49,7 +49,7 @@ def driver(request):
         options = webdriver.ChromeOptions()
         if headless:
             options.add_argument("--headless=new")
-        driver = webdriver.Chrome()
+        driver = webdriver.Chrome(options=options)
     elif browser_name == "safari":
         driver = webdriver.Safari()
         options = webdriver.SafariOptions()
