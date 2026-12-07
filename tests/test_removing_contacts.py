@@ -1,18 +1,29 @@
+import logging
+from conftest import ensure_min_contacts
 from pages.contacts_page import ContactsPage
 
-def test_remove_contact(authenticated):
-    contacts_page = ContactsPage(authenticated)
+logger = logging.getLogger(__name__)
+
+
+def test_remove_contact(ensure_min_contacts):
+    logger.info(f"test_remove_contact")
+    contacts_page = ContactsPage(ensure_min_contacts)
 
     contacts_page.open_contacts_list()
     count_before = contacts_page.get_contact_cards_number()
+
+    logger.info(f"Contacts before delete: {count_before}")
+
     contacts_page.open_first_contact()
     contacts_page.remove_current_contact()
     count_after = contacts_page.get_contact_cards_number()
 
-    assert count_after == count_before-1
+    logger.info(f"Contacts after delete: {count_after}")
 
-def test_remove_all_contacts(authenticated):
-    contacts_page = ContactsPage(authenticated)
+    assert count_after == count_before - 1
+
+def test_remove_all_contacts(ensure_min_contacts):
+    contacts_page = ContactsPage(ensure_min_contacts)
 
     contacts_page.open_contacts_list()
     contacts_page.remove_all_contacts()

@@ -1,10 +1,15 @@
+import logging
+
+import allure
 from faker import Faker
 
 from models.contact import Contact
 from pages.add_contact_page import ContactPage
 from pages.contacts_page import ContactsPage
 
+
 fake = Faker()
+logging = logging.getLogger(__name__)
 
 def create_contact():
     return Contact(
@@ -15,7 +20,7 @@ def create_contact():
         address=fake.street_address(),
         description=fake.sentence(nb_words=2))
 
-
+@allure.title("TEST edit contact form")
 def test_edit_contact_name_field(authenticated):
     contact_page = ContactPage(authenticated)
     contacts_page = ContactsPage(authenticated)
@@ -49,12 +54,16 @@ def test_edit_contact_last_name_field(authenticated):
 
 
 def test_edit_contact_phone_field(authenticated):
+    logging.info("test_edit_contact_phone_field")
     contact_page = ContactPage(authenticated)
     contacts_page = ContactsPage(authenticated)
 
     contact = create_contact()
     contact_page.create_contact_steps(contact)
     new_phone = fake.numerify(text="050########")
+
+    logging.debug(f"Old phone number: {new_phone}")
+    logging.debug(f"New phone number: {new_phone}")
 
     contacts_page.open_contact_details_card(contact.phone)
     contacts_page.open_edit_mode()
@@ -78,3 +87,18 @@ def test_edit_contact_email_field(authenticated):
     contacts_page.submit_edit()
 
     assert contacts_page.contact_email() == new_email
+
+def test_edit_contact_address_field(authenticated):
+    contact_page = ContactPage(authenticated)
+    contacts_page = ContactsPage(authenticated)
+
+    contact = create_contact()
+    contact_page.create_contact_steps(contact)
+    new_address = fake.address()
+
+    contacts_page.open_contact_details_card(contact.phone)
+    contacts_page.open_edit_mode()
+    contacts_page.set_edit_mode(contacts_page.EDIT_ADDRESS_INPUT, new_address)
+    contacts_page.submit_edit()
+
+    assert contacts_page.c() == new_address

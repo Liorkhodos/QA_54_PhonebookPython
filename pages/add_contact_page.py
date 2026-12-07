@@ -1,11 +1,13 @@
+import logging
 
+import allure
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions
 from selenium.webdriver.support.wait import WebDriverWait
 
 from pages.base_page import BasePage
 
-
+logger = logging.getLogger(__name__)
 class ContactPage(BasePage):
     ADD_CONTACT_BUTTON = (By.CSS_SELECTOR, "[href='/add']")
     NAME_INPUT = (By.CSS_SELECTOR, "input[placeholder='Name']")
@@ -26,12 +28,14 @@ class ContactPage(BasePage):
         self.fill(self.NAME_INPUT, name)
 
     def fill_last_name(self,last_name):
-        self.driver.find_element(*self.LAST_NAME_INPUT).clear()
-        self.driver.find_element(*self.LAST_NAME_INPUT).send_keys(last_name)
+        #self.driver.find_element(*self.LAST_NAME_INPUT).clear()
+        #self.driver.find_element(*self.LAST_NAME_INPUT).send_keys(last_name)
+        self.fill(self.LAST_NAME_INPUT, last_name)
 
     def fill_phone(self,phone):
-        self.driver.find_element(*self.PHONE_INPUT).clear()
-        self.driver.find_element(*self.PHONE_INPUT).send_keys(phone)
+        #self.driver.find_element(*self.PHONE_INPUT).clear()
+        #self.driver.find_element(*self.PHONE_INPUT).send_keys(phone)
+        self.fill(self.PHONE_INPUT, phone)
 
     def fill_email(self,email):
         #self.driver.find_element(*self.EMAIL_INPUT).clear()
@@ -70,6 +74,7 @@ class ContactPage(BasePage):
         card = self.driver.find_element(By.XPATH, f"//h3[contains(text(),'{phone}')]/..").click()
 
     def create_contact_steps(self, contact):
+        logger.info(f"Creating contact: {contact.phone}")
         self.open_contact_form()
         self.fill_contact_form(contact)
         self.submit_contact()

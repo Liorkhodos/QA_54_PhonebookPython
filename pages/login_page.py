@@ -3,6 +3,9 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions
 from selenium.webdriver.support.wait import WebDriverWait
 from pages.base_page import BasePage
+import logging
+
+logger = logging.getLogger(__name__)
 
 
 class LoginPage(BasePage):
@@ -14,6 +17,7 @@ class LoginPage(BasePage):
 
     def open_login_page(self):
        #self.driver.find_element(*self.LOGIN_LINK).click()
+       logger.info("Opening Login form")
        self.click(self.LOGIN_LINK)
 
     def fill_email_field(self,email):
