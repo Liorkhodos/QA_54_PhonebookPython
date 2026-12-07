@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
 
 jobs:
-  test-chrome:
+  test-safari:
     runs-on: ubuntu-latest
 
     steps:
@@ -15,4 +15,4 @@ jobs:
           python-version: "3.10"
       - run: pip install -r requirements.txt
 
-      - run: pytest tests/test_login.py --browser chrome --headless
+      - run: pytest tests/test_login.py --browser safari --headless
